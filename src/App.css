@@ -181,6 +181,19 @@ ul + button:hover {
   border-color: #bd3d50;
 }
 
+ul + button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+ul + button:disabled:hover {
+  color: #5e587f;
+  background: #f1f0fc;
+  border-color: #d8d3f5;
+}
+
+
 @media (max-width: 520px) {
   body { padding: 18px 10px; }
 
