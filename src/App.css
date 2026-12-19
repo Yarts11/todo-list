@@ -1,0 +1,178 @@
+/* Стили ToDo-листа */
+* { box-sizing: border-box; }
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #202536;
+  background: #f4f6fb;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  padding: 40px 16px;
+  background: #f4f6fb;
+}
+
+#root { width: 100%; }
+
+#root > div,
+.todo-app,
+.app {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #e6e9f1;
+  border-radius: 18px;
+  box-shadow: 0 10px 32px rgba(30, 40, 70, .08);
+}
+
+/* Заголовок над формой */
+#root > div::before,
+.todo-app::before,
+.app::before {
+  content: "Мой список задач";
+  display: block;
+  margin: 0 0 24px;
+  color: #202536;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -.8px;
+}
+
+h1 {
+  margin: 0 0 22px;
+  font-size: 28px;
+  letter-spacing: -.8px;
+}
+
+input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  color: #202536;
+  background: #f8f9fc;
+  border: 1px solid #dfe3ed;
+  border-radius: 10px;
+  outline: none;
+  font: inherit;
+}
+
+input:not([type="checkbox"]):focus {
+  border-color: #7568e8;
+  box-shadow: 0 0 0 3px rgba(117, 104, 232, .12);
+}
+
+button {
+  padding: 11px 16px;
+  color: #fff;
+  background: #6658df;
+  border: 1px solid #5144c9;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+button:hover {
+  background: #5143c8;
+  border-color: #4034b2;
+  transform: translateY(-1px);
+}
+
+button:active { transform: translateY(0); }
+
+form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+form button { flex: 0 0 auto; min-height: 44px; }
+
+/* Фильтры — отдельные кнопки с промежутками */
+.todo-filters,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 0;
+}
+
+.todo-filters button,
+.filters button {
+  flex: 0 0 auto;
+  color: #5e587f;
+  background: #f1f0fc;
+  border: 1px solid #d8d3f5;
+}
+
+.todo-filters button:hover,
+.filters button:hover {
+  color: #fff;
+  background: #5143c8;
+}
+
+/* На случай, если кнопки фильтра не обёрнуты в .filters */
+button + button { margin-left: 8px; }
+.todo-filters button + button,
+.filters button + button { margin-left: 0; }
+
+/* Отделяем список задач от фильтров */
+ul {
+  display: grid;
+  gap: 9px;
+  padding: 18px 0 0;
+  margin: 18px 0 0;
+  border-top: 1px solid #e8eaf1;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: #fafbfe;
+  border: 1px solid #e3e7f0;
+  border-radius: 11px;
+}
+
+li input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #6658df;
+  cursor: pointer;
+}
+
+li span { flex: 1; overflow-wrap: anywhere; }
+
+li button {
+  padding: 8px 11px;
+  color: #c94d60;
+  background: #fff0f2;
+  border: 1px solid #f4cbd1;
+}
+
+li button:hover {
+  color: #fff;
+  background: #d34e61;
+  border-color: #bd3d50;
+}
+
+@media (max-width: 520px) {
+  body { padding: 18px 10px; }
+
+  #root > div,
+  .todo-app,
+  .app { padding: 22px 16px; }
+
+  form { align-items: stretch; flex-direction: column; }
+  form button { width: 100%; }
+}

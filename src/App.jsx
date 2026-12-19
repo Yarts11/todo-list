@@ -1,0 +1,42 @@
+import { useState, useEffect } from 'react';
+import TodoForm from './components/TodoForm';
+import TodoFilters from './components/TodoFilters';
+import TodoList from './components/TodoList';
+import './App.css';
+
+function App() {
+  const [todos, setTodos] = useState(() => {
+    const saved = localStorage.getItem('todos');
+    return saved ? JSON.parse(saved) : [];
+  });
+  const [filter, setFilter] = useState('all');
+
+  useEffect(() => {
+    const data = JSON.stringify(todos);
+    localStorage.setItem('todos', data);
+  }, [todos]);
+
+  const addTodo = (text) => setTodos([...todos, { id: Date.now(), text, completed: false }]);
+  const toggleTodo = (id) => setTodos(todos.map(t => t.id === id ? { ...t, completed: !t.completed } : t));
+  const deleteTodo = (id) => setTodos(todos.filter(t => t.id !== id));
+
+  const filteredTodos = todos.filter((todo) => {
+    if (filter === 'active') return !todo.completed;
+    if (filter === 'completed') return todo.completed;
+    return true;
+  });
+
+  return (
+    <div>
+      <TodoForm onAdd={addTodo} />
+      <TodoFilters filter={filter} onFilterChange={setFilter} />
+      <TodoList
+        todos={filteredTodos}
+        onToggle={toggleTodo}
+        onDelete={deleteTodo}
+      />
+    </div>
+  );
+}
+
+export default App;
