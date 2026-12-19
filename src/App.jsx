@@ -26,11 +26,13 @@ function App() {
     if (filter === 'completed') return todo.completed;
     return true;
   });
+  const activeCount = todos.filter(t => !t.completed).length;
 
   return (
     <div>
       <TodoForm onAdd={addTodo} />
       <TodoFilters filter={filter} onFilterChange={setFilter} />
+      <p>Осталось задач: {activeCount}</p>
       <TodoList
         todos={filteredTodos}
         onToggle={toggleTodo}
