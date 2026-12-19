@@ -1,4 +1,27 @@
-function TodoItem({ todo, onToggle, onDelete }) {
+import { useState } from 'react';
+
+function TodoItem({ todo, onToggle, onDelete, onEdit }) {
+  const [isEditing, setIsEditing] = useState(false);
+  const [editText, setEditText] = useState(todo.text);
+
+  const startEdit = () => {
+    setEditText(todo.text);
+    setIsEditing(true);
+  };
+
+  const saveEdit = () => {
+    const trimmed = editText.trim();
+    if (trimmed) onEdit(todo.id, trimmed);
+    setIsEditing(false);
+  };
+
+  const cancelEdit = () => setIsEditing(false);
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') saveEdit();
+    if (e.key === 'Escape') cancelEdit();
+  };
+
   return (
     <li>
       <input
@@ -6,7 +29,17 @@ function TodoItem({ todo, onToggle, onDelete }) {
         checked={todo.completed}
         onChange={() => onToggle(todo.id)}
       />
-      <span>{todo.text}</span>
+      {isEditing ? (
+        <input
+          value={editText}
+          onChange={(e) => setEditText(e.target.value)}
+          onKeyDown={handleKeyDown}
+          onBlur={cancelEdit}
+          autoFocus
+        />
+      ) : (
+        <span onDoubleClick={startEdit}>{todo.text}</span>
+      )}
       <button onClick={() => onDelete(todo.id)}>Удалить</button>
     </li>
   );
