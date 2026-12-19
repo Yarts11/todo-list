@@ -19,6 +19,7 @@ function App() {
   const addTodo = (text) => setTodos([...todos, { id: Date.now(), text, completed: false }]);
   const toggleTodo = (id) => setTodos(todos.map(t => t.id === id ? { ...t, completed: !t.completed } : t));
   const deleteTodo = (id) => setTodos(todos.filter(t => t.id !== id));
+  const clearCompleted = () => setTodos(todos.filter(t => !t.completed));
   const editTodo = (id, text) => setTodos(todos.map(t => t.id === id ? { ...t, text } : t));
 
   const filteredTodos = todos.filter((todo) => {
@@ -39,6 +40,10 @@ function App() {
         onDelete={deleteTodo}
         onEdit={editTodo}
       />
+      <button onClick={clearCompleted} disabled={!todos.some(t => t.completed)}>
+        Очистить выполненные
+      </button>
+
     </div>
   );
 }
